@@ -99,7 +99,7 @@ class Rüüstaja(Vaenlane):
     def __init__(self):
         super().__init__("Rüüstaja", random.randrange(20, 45, 5), (5, 10))
 
-class superarvuti(Vaenlane):
+class Superarvuti(Vaenlane):
     def __init__(self):
         super().__init__("Superarvuti", 300, (15, 30))
 
