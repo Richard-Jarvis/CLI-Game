@@ -149,7 +149,7 @@ def random_encounter():
             time.sleep(2)
             if random.random() < 0.5:
                 print("Sa põgenesid edukalt!")
-                time.sleep(2)
+                time.sleep(3)
                 break
             else:
                 vaenlase_dmg = min(vaenlane.dmg)
