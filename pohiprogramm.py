@@ -61,13 +61,17 @@ def esimene_asula():
     while True:
         sisend = kysi("\nMida soovid teha?\n 1 - Astu kirikusse\n 2 - Astu poolenisti mahapõlenud majja\n 3 - Otsi prügikast läbi\n 4 - Liigu edasi järgmisesse\n")
         if sisend == "1":
+            liigu()
             input("Astud kivist kirikusse. Kirik on pime ja niiske, sinu sammud kajavad kiriku seintelt. Näed enda ees altarit, millel ei ole enam midagi alles. (Enter jätkamiseks)")
             input("Ringi vaadates ei näe sa midagi, mis võiks olla sulle kasulik. Astud kirikust välja.")
         elif sisend == "2":
+            liigu()
             print("")
         elif sisend == "3":
+            liigu(0.1)
             loot("prügikast")
         elif sisend == "4":
+            liigu(0.3)
             break
 
 ### COMBAT ###
@@ -99,7 +103,7 @@ class Rüüstaja(Vaenlane):
     def __init__(self):
         super().__init__("Rüüstaja", random.randrange(20, 45, 5), (5, 10))
 
-class superarvuti(Vaenlane):
+class Superarvuti(Vaenlane):
     def __init__(self):
         super().__init__("Superarvuti", 300, (15, 30))
 
@@ -111,36 +115,41 @@ def random_encounter():
     global elud
 
     vaenlane = random.choice([Robot, Küborg, Rüüstaja])()
-    print(f"Nurga tagant ilmub {vaenlane.nimi}, kellel on {vaenlane.hp} HP")
+    print(f"\nNurga tagant ilmub {vaenlane.nimi}, kellel on {vaenlane.hp} HP")
+    time.sleep(2)
 
     while vaenlane.elus():
         print(f"\nSinu HP: {elud}")
-        print(f"{vaenlane.nimi} HP: {vaenlane.hp}")
+        print(f"{vaenlane.nimi} HP: {vaenlane.hp}\n")
+        time.sleep(2)
         tegevus = kysi("Mida soovid teha?\n 1 - Ründa\n 2 - Põgene\n")
-        
+
         if tegevus == "1":
             vahemik = RELVAD.get(relv, (5, 10))
             dmg = random.randint(vahemik[0], vahemik[1])
 
             vaenlane.saa_dmg(dmg)
             print(f"Sa ründasid {vaenlane.nimi} ja tegid {dmg} damage.")
-            
+            time.sleep(3)
+
             if vaenlane.elus():
                 vaenlase_dmg = vaenlane.tee_dmg()
                 saadud_dmg = arvuta_dmg(vaenlase_dmg)
                 elud -= saadud_dmg
                 print(f"{vaenlane.nimi} ründas sind ja tegi {saadud_dmg} damage. Sul on nüüd {elud} HP.")
-                
+                time.sleep(3)
                 if elud <= 0:
                     print("Sa surid lahingus. Mäng läbi.")
                     exit()
             else:
                 print(f"Seekord vedas, {vaenlane.nimi} on alistatud!")
+                time.sleep(3)
         elif tegevus == "2":
             print("Proovid põgeneda...")
             time.sleep(2)
             if random.random() < 0.5:
                 print("Sa põgenesid edukalt!")
+                time.sleep(2)
                 break
             else:
                 vaenlase_dmg = min(vaenlane.dmg)
@@ -181,6 +190,10 @@ def bagcheck(bag):
             print(f"{asi},", end=" ")
         print("")
     time.sleep(2)
+
+def liigu(võimalus=0.2):    
+    if random.random() < võimalus:
+        random_encounter()
 
 def kysi_panus():
     while True:
