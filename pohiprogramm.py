@@ -8,6 +8,12 @@ relv = "rusikad"
 armor = 0
 bag = []
 
+RELVAD = {                    # Relvade damage vahemikud (min, max)
+    "rusikad": (5, 10),
+    "püstol": (10, 20),
+    "MP5": (20, 30),
+}
+
 ###STARTUP###
 
 uusmang = input("Kas soovid alustada uut mängu või laadida salvestus failist?\n 1 - Alusta uut mängu\n 2 - Lae salvestusfailist\n")
@@ -33,6 +39,18 @@ else:
 
 ###FUNKTSIOONID###
 
+def kysi(tekst=""):
+    while True:
+        vastus = input(tekst).strip().lower()
+        if vastus  == "i":
+            bagcheck(bag)
+        elif vastus == "s":
+            status()
+        elif vastus == "help":
+            print("\nSisesta 'i', et vaadata seljakotti\nSisesta 's', et vaadata oma staatust\n")
+        else:
+            return vastus
+        
 ##ASUKOHAD##
 
 def esimene_asula():
@@ -41,7 +59,7 @@ def esimene_asula():
     input("Tõenäoliselt on enamus asju ära röövitud, kuid võib-olla leidub siin veel midagi. (Enter jätkamiseks)")
     
     while True:
-        sisend = input("\nMida soovid teha?\n 1 - Astu kirikusse\n 2 - Astu poolenisti mahapõlenud majja\n 3 - Otsi prügikast läbi\n 4 - Liigu edasi järgmisesse\n")
+        sisend = kysi("\nMida soovid teha?\n 1 - Astu kirikusse\n 2 - Astu poolenisti mahapõlenud majja\n 3 - Otsi prügikast läbi\n 4 - Liigu edasi järgmisesse\n")
         if sisend == "1":
             input("Astud kivist kirikusse. Kirik on pime ja niiske, sinu sammud kajavad kiriku seintelt. Näed enda ees altarit, millel ei ole enam midagi alles. (Enter jätkamiseks)")
             input("Ringi vaadates ei näe sa midagi, mis võiks olla sulle kasulik. Astud kirikust välja.")
@@ -52,42 +70,103 @@ def esimene_asula():
         elif sisend == "4":
             break
 
-###COMBAT FUNKTSIOONID###
+### COMBAT ###
+
+class Vaenlane:
+    def __init__(self, nimi, hp, dmg):
+        self.nimi = nimi
+        self.hp = hp
+        self.dmg = dmg
+
+    def elus(self):
+        return self.hp > 0
+    
+    def saa_dmg(self, kogus):
+        self.hp -= kogus
+
+    def tee_dmg(self):
+        return random.randint(self.dmg[0], self.dmg[1])
+
+class Robot(Vaenlane):
+    def __init__(self):
+        super().__init__("Robot", random.randrange(20, 55, 5), (5, 15))
+
+class Küborg(Vaenlane):
+    def __init__(self):
+        super().__init__("Küborg", random.randrange(30, 75, 5), (10, 20))
+
+class Rüüstaja(Vaenlane):
+    def __init__(self):
+        super().__init__("Rüüstaja", random.randrange(20, 45, 5), (5, 10))
+
+class superarvuti(Vaenlane):
+    def __init__(self):
+        super().__init__("Superarvuti", 300, (15, 30))
+
+
+def arvuta_dmg(dmg):   # Funktsioon mis arvutab, kui palju haiget mängija saab, arvestades tema armorit
+    return round(dmg * (1 - min(armor, 80) / 100))     # Max armor on 80 (80% damage reduction)
 
 def random_encounter():
     global elud
-    global armor
-    global relv
 
-    kas_kohtad_vaenlast = random.randint(1, 10)
-    
-    if kas_kohtad_vaenlast <= 3:
-        vaenlane = random.choice(["robot", "küborg", "rüüstaja"])
+    vaenlane = random.choice([Robot, Küborg, Rüüstaja])()
+    print(f"Nurga tagant ilmub {vaenlane.nimi}, kellel on {vaenlane.hp} HP")
+
+    while vaenlane.elus():
+        print(f"\nSinu HP: {elud}")
+        print(f"{vaenlane.nimi} HP: {vaenlane.hp}")
+        tegevus = kysi("Mida soovid teha?\n 1 - Ründa\n 2 - Põgene\n")
         
-        if vaenlane == "robot":
-            robot_hp = random.randrange(20, 50, 10)
-            print(f"Nurga tagant ilmub robot, kellel on {robot_hp} HP")
+        if tegevus == "1":
+            vahemik = RELVAD.get(relv, (5, 10))
+            dmg = random.randint(vahemik[0], vahemik[1])
 
-        if vaenlane == "küborg":
-            küborg_hp = random.randrange(30, 60, 10)
-            print(f"Nurga tagant ilmub küborg, kellel on {küborg_hp} HP")
+            vaenlane.saa_dmg(dmg)
+            print(f"Sa ründasid {vaenlane.nimi} ja tegid {dmg} damage.")
+            
+            if vaenlane.elus():
+                vaenlase_dmg = vaenlane.tee_dmg()
+                saadud_dmg = arvuta_dmg(vaenlase_dmg)
+                elud -= saadud_dmg
+                print(f"{vaenlane.nimi} ründas sind ja tegi {saadud_dmg} damage. Sul on nüüd {elud} HP.")
+                
+                if elud <= 0:
+                    print("Sa surid lahingus. Mäng läbi.")
+                    exit()
+            else:
+                print(f"Seekord vedas, {vaenlane.nimi} on alistatud!")
+        elif tegevus == "2":
+            print("Proovid põgeneda...")
+            time.sleep(2)
+            if random.random() < 0.5:
+                print("Sa põgenesid edukalt!")
+                break
+            else:
+                vaenlase_dmg = min(vaenlane.dmg)
+                saadud_dmg = arvuta_dmg(vaenlase_dmg)
+                elud -= saadud_dmg
+                print(f"{vaenlane.nimi} haaras sind põgenemise ajal säärest ja tegi {saadud_dmg} damage. Sul on nüüd {elud} HP.")
+                time.sleep(2)
+                
+                if elud <= 0:
+                    print("Sa surid lahingus. Mäng läbi.")
+                    exit()
+        else:
+            continue
 
-        if vaenlane == "rüüstaja":
-            rüüstaja_hp = random.randrange(20, 40, 10)
-            print(f"Nurga tagant ilmub rüüstaja, kellel on {rüüstaja_hp} HP")
-    
 
 
+##LISAFUNKTSIOONID##    
 
-##LISAFUNKTSIOONID##
-
-def kysi():
-    
+def status():
+    print(f"\nSinu HP: {elud}\nSinu kuldmündid: {kuldmündid}\nSinu relv: {relv}\nSinu armor: {armor}\n")
+    time.sleep(2)
 
 def pickup(asi):
     global bag
     
-    kas_võtsid = input(f"Leidsid {asi}.\n 1 - Võta {asi} kaasa\n 2 - Ära võta kaasa")
+    kas_võtsid = kysi(f"Leidsid {asi}.\n 1 - Võta {asi} kaasa\n 2 - Ära võta kaasa")
     if kas_võtsid == "1":
         bag.append(asi)
     else:
@@ -101,46 +180,58 @@ def bagcheck(bag):
         for asi in bag:
             print(f"{asi},", end=" ")
         print("")
+    time.sleep(2)
+
+def kysi_panus():
+    while True:
+        try:
+            panus = int(kysi(f"Kui palju soovid panustada? (Sul on {kuldmündid} kuldmünti)\n(Vajuta Enter, et lõpetada)\n"))
+        except ValueError:
+            return None
+        if panus > kuldmündid:
+            print("Sul pole nii palju raha")
+        elif panus <= 0:
+            print("Panus peab olema suurem kui 0")
+        else:
+            return panus
 
 def kasiino():
     global kuldmündid
+
+    if kuldmündid <= 0:
+        print("Sul pole kuldmünte, et mängida.")
+        return
     
-    mang = input("Mängud:\n 1 - Coinflip\n")
+    mang = kysi("Mängud:\n 1 - Coinflip\n")
     if mang == "1":
-        # Mäng käib kuni kasutaja ei sisesta panust
-        while True:
-            # Küsib panust kuni panus sobib
-            try:
-                while True:
-                    panus = int(input("Kui palju soovid panustada?\n"))
-                    if panus > kuldmündid:
-                        print("Sul pole nii palju raha")
-                        time.sleep(3)
-                    elif panus <= 0:
-                        print("Panus peab olema suurem kui 0")
-                        time.sleep(3)
-                    else:
-                        break
-            except:
+        while kuldmündid > 0:
+            panus = kysi_panus()
+            if panus is None:
                 break
                     
-           
-            pool = input("Kas kull või kiri?\n")
+            while True:
+                pool = kysi("Kas kull või kiri?\n").strip().lower()        #Küsib poolt, kuni pool on sobiv
+                if pool in ["kull", "kiri"]:
+                    break
+                print("Palun sisesta 'kull' või 'kiri'.")
                 
             if random.choice(["kull", "kiri"]) == pool:
                 kuldmündid += panus
-                voit = [f"Võitsid!, sul on nüüd {kuldmündid} kuldmünti", f"Vedas, nüüd on sul taskus {kuldmündid} kuldmünti"]
+                voit = [f"Võitsid!, sul on nüüd {kuldmündid} kuldmünti", 
+                        f"Vedas, nüüd on sul taskus {kuldmündid} kuldmünti"]
+                
                 print(f"{random.choice(voit)}")
-                time.sleep(3)
+                time.sleep(2)
             else:
                 kuldmündid -= panus
-                kaotus = [f"Ei vedanud seekord, sul on järel {kuldmündid} kuldmünti", f"Kaotasid... sul on nüüd {kuldmündid} kuldmünti"]
+                kaotus = [f"Ei vedanud seekord, sul on järel {kuldmündid} kuldmünti", 
+                          f"Kaotasid... sul on nüüd {kuldmündid} kuldmünti"]
+                
                 print(f"{random.choice(kaotus)}")
                 time.sleep(2)
                 if kuldmündid == 0:
                     print("Sul said kuldmündid otsa")
-                    break
-                time.sleep(3)
+                time.sleep(2)
 
 
 
@@ -154,7 +245,9 @@ def loot(asukoht):
             if elud <= 0:
                 print("Sa said surma. Su keha jäi prügikasti. Mäng läbi.")
                 exit()
-            said_haiget = [f"Prügikastist leidsid klaasikillu, mis lõikas su käe ära. Sul on nüüd {elud} HP", f"Sa komistasid prügikastist välja ronides. Sul on nüüd {elud} HP", f"Prügikastis oli kohutav hais, mis kahjustas su kopse. Sul on nüüd {elud} HP"]
+            said_haiget = [f"Prügikastist leidsid klaasikillu, mis lõikas su kätt. Sul on nüüd {elud} HP", 
+                           f"Sa komistasid prügikastist välja ronides. Sul on nüüd {elud} HP", 
+                           f"Prügikastis oli kohutav hais, mis kahjustas su kopse. Sul on nüüd {elud} HP"]
             print(said_haiget[random.randint(0, 2)])
             time.sleep(2)
             
@@ -163,7 +256,8 @@ def loot(asukoht):
         if leidmine <= 59:
             kogus = random.randint(1, 10)
             kuldmündid += kogus
-            leidsid_kulda = [f"Leidsid prügikastist {kogus} kuldmünti!", f"Prügikastis oli {kogus} kuldmünti, sul on nüüd {kuldmündid} kuldmünti!"]
+            leidsid_kulda = [f"Leidsid prügikastist {kogus} kuldmünti!", 
+                             f"Prügikastis oli {kogus} kuldmünti, sul on nüüd {kuldmündid} kuldmünti!"]
             print(leidsid_kulda[random.randint(0, 1)])
             time.sleep(2)
         elif leidmine <= 60:
@@ -171,7 +265,9 @@ def loot(asukoht):
             print(f"Leidsid prügikastist terve kullakangi! Sul on nüüd {kuldmündid} kuldmünti!")
             time.sleep(3)
         else:
-            midagi = [f"Prügikastist leidsid vana sokkide hunniku, mis lõhnas kohutavalt", f"Prügikastist leidsid vana telefoni, mis ei tööta", f"Prügikast oli täiesti tühi, ei leidnud midagi"]
+            midagi = [f"Prügikastist leidsid vana sokkide hunniku, mis lõhnas kohutavalt", 
+                      f"Prügikastist leidsid vana telefoni, mis ei tööta", 
+                      f"Prügikast oli täiesti tühi, ei leidnud midagi"]
             print(midagi[random.randint(0, 2)])
             time.sleep(2)
         
@@ -180,6 +276,49 @@ def loot(asukoht):
     elif asukoht == "labor":
         pass
     
+def shop():
+    global kuldmündid
+    global relv
+    global armor
+
+    print("")
+    time.sleep(1)
+    print(f"Sul on taskus {kuldmündid} kuldmünti.")
+    time.sleep(1)
+    
+    while True:
+        valik = kysi(f"Mida soovid osta? (sul on {kuldmündid} kuldmünti)\n 1 - Püstol - 100 kuldmünti\n 2 - MP5 - 250 kuldmünti\n 3 - Armor - 25 kuldmünti\n 4 - Välju poest\n")
+        
+        if valik == "1":
+            if relv == "püstol":
+                print("Sul on püstol juba olemas.")
+            elif kuldmündid >= 100:
+                kuldmündid -= 100
+                relv = "püstol"
+                print(f"Ostsid püstoli! Sul on järel {kuldmündid} kuldmünti.")
+            else:
+                print("Sul pole piisavalt raha.")
+        elif valik == "2":
+            if relv == "MP5":
+                print("Sul on MP5 juba olemas.")
+            elif kuldmündid >= 250:
+                kuldmündid -= 250
+                relv = "MP5"
+                print(f"Ostsid MP5! Sul on järel {kuldmündid} kuldmünti.")
+            else:
+                print("Sul pole piisavalt raha.")
+        elif valik == "3":
+            if kuldmündid >= 25:
+                kuldmündid -= 25
+                armor = min(armor + 5, 80)
+                print(f"Sinu kaitse on tõusnud ( armor = {armor})! Sul on järel {kuldmündid} kuldmünti.")
+            else:
+                print("Sul pole piisavalt raha.")
+        elif valik == "4":
+            print("Väljud poest.")
+            break
+        else:
+            print("Palun vali sobiv valik.")
 
 
 ###MÄNGU LOOP
@@ -187,3 +326,4 @@ def loot(asukoht):
 while True:
     if uusmang == "1":
         esimene_asula()
+        kasiino()
