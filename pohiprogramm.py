@@ -38,7 +38,7 @@ def reavahetus(): #lihtsalt selleks, et tekstidel oleksid vahed
 
 ###STARTUP###
     
-print("Veri & Raud")
+print("Räni & Veri")
 print("Autorid Daniel Kukk ja Richard Järvis")
 print("\n")
 time.sleep(1)
@@ -380,6 +380,7 @@ def bossfight():
     input("Serveriruumis hakkavad ekraanid vilkuma ning lähevad mustaks. (enter)")
     input("Kõik robotid ülemaailma lülituvad välja. Vangla uksed lähevad lühisesse ja avanevad. Kõik inimesed saavad vabaks. (enter)")
     print("Sa päästsid inimkonna! Palju õnne!")
+    exit()
 
 ##LISAFUNKTSIOONID##    
 
@@ -700,10 +701,12 @@ while True:
         esimene_asula()
         teine_asula()
         kolmas_asula()
-        #bossfight lisada
+        bossfight()
     elif uusmang == "2":
         if asukoht == "teine":
             teine_asula()
             kolmas_asula()
+            bossfight()
         elif asukoht == "kolmas":
             kolmas_asula()
+            bossfight()
