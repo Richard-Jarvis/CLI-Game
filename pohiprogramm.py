@@ -38,13 +38,13 @@ def reavahetus(): #lihtsalt selleks, et tekstidel oleksid vahed
 
 ###STARTUP###
 
-uusmang = input("Kas soovid alustada uut mängu või laadida salvestus failist?\n 1 - Alusta uut mängu\n 2 - Lae salvestusfailist\n")
+uusmang = input("Kas soovid alustada uut mängu või laadida salvestus failist?\n [1] - Alusta uut mängu\n [2] - Lae salvestusfailist\n")
 
 if uusmang == "1":
     input("On aasta 2047. Tehisintellekti kiire areng on muutnud TI autonoomseks. (Enter jätkamiseks)")
     input("TI-robotid on võtnud üle maailma ja on hakanud jahtima inimesi. Peaaegu kõik inimkond on kas surnud või vangistatud. (Enter)")
     input("Sina oled olnud vanglas juba paar kuud ning oled kuulnud kuulujutte superarvutist, mis hoiab roboteid töös. (Enter jätkamiseks)")
-    input("Ühel päeval sa pääsed vanglast ja tundub, et sinu puudumist ei ole märgatud. Sinu missioon on leida superarvuti ja see hävitada. (Enter)")
+    input("Ühel päeval sa pääsed vanglast ja tundub, et sinu puudumist ei ole veel märgatud. Sinu missioon on leida superarvuti ja see hävitada, et päästa inimkond. (Enter)")
     time.sleep(1)
     reavahetus()
 else:
@@ -62,65 +62,74 @@ else:
 
 def esimene_asula():
     input("Pärast mitut tundi liikumist jõuad ühte väiksesse asulasse. (Enter jätkamiseks)")
-    input("Seda küla on hiljuti rüüstatud, puidupõlemislõhn on ikka veel õhus. Rüüstamisest on alles jäänud vaid paar maja. (Enter jätkamiseks)")
-    input("Tõenäoliselt on enamus asju ära röövitud, kuid võib-olla leidub siin veel midagi. (Enter jätkamiseks)")
+    input("Seda küla on hiljuti rüüstatud, puidupõlemislõhn on ikka veel õhus. Rüüstamisest on alles jäänud vaid paar maja. (Enter)")
+    input("Tõenäoliselt on enamus asju ära röövitud, kuid võib-olla leidub siin veel midagi. (Enter)")
     
     while True:
-        sisend = kysi("\nMida soovid teha?\n [1] - Astu kirikusse\n [2] - Astu poolenisti mahapõlenud majja\n [3] - Otsi prügikast läbi\n [4] - Liigu edasi järgmisesse\n")
+        reavahetus()
+        sisend = kysi("Mida soovid teha?\n [1] - Astu kirikusse\n [2] - Astu poolenisti mahapõlenud majja\n [3] - Otsi prügikast läbi\n [4] - Liigu edasi järgmisesse\n")
         if sisend == "1":
-            liigu()
+            liigu(0.3, 0.15)
             input("Astud kivist kirikusse. Kirik on pime ja niiske, sinu sammud kajavad kiriku seintelt. Näed enda ees altarit, millel ei ole enam midagi alles. (Enter jätkamiseks)")
             input("Ringi vaadates ei näe sa midagi, mis võiks olla sulle kasulik. Astud kirikust välja.")
             continue
         elif sisend == "2":
-            liigu()
+            liigu(0.3, 0.15)
             input("Astud poolenisti mahapõlenud majja. Ühes pooles on vaid tuhk ja pimedus, kuid teine pool ei ole saanud palju tule poolt kahjustada. (enter)")
-            loot("maja")
+            loot("maja_asula1")
             input("Majas töötab üks raadio ja selle sagedus on juhuslikult seadistatud täpselt sellele, mida kasutavad ka vangla valvurid. Kuuled, et sinu puudumist on märgatud ning sinu jägli on hakatud jätlitama. (enter)")
             input("Varasematesse asulatesse pöördumine oleks enesetapp, tuleb edasi liikuda, kui soovid mingitki võimalust hävitada superarvuti")
         elif sisend == "3":
             liigu(0.1)
             loot("prügikast")
         elif sisend == "4":
-            liigu(0.3)
+            liigu(0.3, 0.7)
             reavahetus()
             break
             
 
 def teine_asula():
-    reavahetus()
-    input("Jõudsid väiksesse linnaserva. See piirkond pole rüüstatud ja tundub olevat veel inimestega asustatud. Märkad mõisa, kasiinot ja modernse arhitektuuriga maja.")
+    input("Jõudsid väiksesse linnaserva. See piirkond pole rüüstatud ja tundub olevat veel inimestega asustatud. Märkad üht mõisa ja modernse arhitektuuriga maju. Eemal paistab üksik müstiline hoone. (enter)")
     while True:
         reavahetus()
-        sisend = input("Kuhu soovid minna? \n [1] - Sisene mõisa \n [2] - Sisene tänapäevasesse majja \n [3] - Sisene kasiinosse \n [4] - Liigu edasi")
+        sisend = kysi("Kuhu soovid minna? \n [1] - Sisene mõisa \n [2] - Sisene tänapäevasesse majja \n [3] - Uuri salapärast hoonet \n [4] - Liigu edasi")
         if sisend == "1":
+            liigu(0.3, 0.15)
             input("Sisened vanasse mõisahoonesse.")
-            liigu(0.3)
+            loot("mõis")
         elif sisend == "2":
             input("Maja poole astudes märkad relva enda poole sihituna. Otsustad mitte lähemalt uurida.")
+            liigu(0.3, 0.15)
         elif sisend == "3":
-            liigu(0.3)
-            kasiino()
+            input("Sisened salapärase hoonesse.")
+            input("Hoone on üsna rusudes ja kõhe. Silmanurgast märkad poissi, kes loobib münti.")
+            if kysi("Kas astud poisi juurde?\n [1] - Jah\n [2] - Ei\n") == "1":
+                input("Poiss tahab sinuga üht mängu mängida...")
+                kasiino()
+            liigu(0.3, 0.15)
         elif sisend == "4":
-            liigu(0.3)
+            liigu(0.3, 0.7)
             break
     
 
 
 def kolmas_asula():
     reavahetus()
-    input("See on viimane koht enne, kui jõuad superarvutini. Enne siit lahkumist tee kindlaks, et oled valmis võitluseks.")
+    input("See on viimane koht enne, kui jõuad superarvutini. Enne siit lahkumist tee kindlaks, et oled valmis võitluseks!")
     input("Astud väiksesse linna. See koht pole sõja käigus pihta saanud ja on täiesti korras. See vaade näeb välja väga futuristlik. Pilt on nii kirju, et sa ei suuda enamikest asjadest aru saada. Tundub, nagu see linn oleks mitusada aastat tulevikust tulnud.")
     input("Tead, et sinu kannul on armee, seega ei saa siin kaua aega veeta. Märkad lähedal futuristliku laborit ja politseijaoskonda. Sul on aega mõlemas käia, aga pärast seda pead tegema sääred.")
     while True:
         reavahetus()
-        sisend = input("Kuhu soovid minna? \n [1] - Labor \n [2] - Politseijaoskond \n [3] - Liigu edasi superarvutini")
+        sisend = kysi("Kuhu soovid minna? \n [1] - Labor \n [2] - Politseijaoskond \n [3] - Liigu edasi superarvutini")
         if sisend == "1":
-            pass
-        elif sisend == "2":
-            pass
-        elif sisend == "3":
             liigu(0.3)
+            input("Sisened laborisse. Siin on samuti kõik väga futuristlik. (enter)")
+            input("Paljud asjad on täiesti tundmatud sulle. Sellegipoolest proovid endale leida siit midagi kasulikku. (enter)")
+            loot("labor")
+        elif sisend == "2":
+            liigu(0.3)
+            loot("politseijaoskond")
+        elif sisend == "3":
             break
         
 
@@ -167,7 +176,9 @@ def random_encounter():
     lahingus = True
 
     vaenlane = random.choice([Robot, Küborg, Rüüstaja])()
-    print(f"\nNurga tagant ilmub {vaenlane.nimi}, kellel on {vaenlane.hp} HP")
+    print(random.choice([f"\nNurga tagant ilmub {vaenlane.nimi}, kellel on {vaenlane.hp} HP", 
+                         f"\nEikusagilt ilmub {vaenlane.nimi}, kellel on {vaenlane.hp} HP", 
+                         f"\nJärsku hüppab {vaenlane.nimi} sinu ette, tal on {vaenlane.hp} HP"]))
     time.sleep(2)
 
     while vaenlane.elus():
@@ -271,9 +282,14 @@ def kasuta_plaastrit():
     return True
 
 
-def liigu(võimalus=0.2):    
-    if random.random() < võimalus:
+def liigu(encounter=0.2, pood=0):
+    mis_juhtub = random.random()
+    if mis_juhtub < encounter:
         random_encounter()
+    elif mis_juhtub < encounter + pood:
+        print("\nNäed tänava nurgas kahtlast pika mantliga tüüpi.")
+        if kysi("Kas astud ligi?\n [1] - Jah\n [2] - Ei\n") == "1":
+            shop()
 
 def kysi_panus():
     while True:
@@ -332,6 +348,9 @@ def kasiino():
 def loot(asukoht):
     global elud
     global kuldmündid
+    global relv
+    global armor
+
     if asukoht == "prügikast":
         if random.randint(1, 10) <= 2:
             elud -= random.randint(1, 5)
@@ -368,10 +387,113 @@ def loot(asukoht):
             print(midagi[random.randint(0, 2)])
             time.sleep(2)
         
-    elif asukoht == "maja":
-        pass
+    elif asukoht == "maja_asula1":
+        leiud = ["kuld", "plaaster", "tühi", "vaenlane"]
+        kaalud = [20, 10, 55, 10]
+        if relv == "rusikad":
+            leiud.append("püstol")
+            kaalud.append(5)
+        leid = random.choices(leiud, weights=kaalud)[0]
+        if leid == "kuld":
+            kogus = random.randint(10, 20)
+            kuldmündid += kogus
+            input(f"Leidsid majast {kogus} kuldmünti! Sul on nüüd {kuldmündid} kuldmünti.")
+        elif leid == "plaaster":
+            bag.append("plaaster")
+            input(f"Leidsid majast plaastri! Sul on nüüd {bag.count('plaaster')} plaastrit.")
+        elif leid == "püstol":
+            relv = "püstol"
+            input(f"Leidsid kapi tagant vana püstoli!")
+        elif leid == "vaenlane":
+            random_encounter()
+        else:
+            input(random.choice(["Majas ei leidnud sa midagi, mis võiks olla kasulik.",
+                                 "Maja oli juba läbi otsitud, ei leidnud midagi.",
+                                 "Hoone oli liialt kahjustunud, et midagi kasulikku leida."]))
+    elif asukoht == "mõis":
+        leiud = ["kuld", "plaaster", "tühi", "lõks"]
+        kaalud = [35, 20, 25, 10]
+        if relv == "rusikad":
+            leiud.append("püstol")
+            kaalud.append(25)
+        leid = random.choices(leiud, weights=kaalud)[0]
+        if leid == "kuld":
+            kogus = random.randint(20, 30)
+            kuldmündid += kogus
+            input(f"Leidsid mõisast {kogus} kuldmünti! Sul on nüüd {kuldmündid} kuldmünti.")
+        elif leid == "plaaster":
+            bag.append("plaaster")
+            input(f"Haarasid vannitoa kapist plaastri! Sul on nüüd {bag.count('plaaster')} plaastrit.")
+        elif leid == "lõks":
+            elud -= random.randint(5, 15)
+            input(f"Trepp murdus su jala all ja kukkusid keldrisse. Sul on nüüd {elud} HP.")
+            if elud <= 0:
+                print("Sul ei õnnestunud põgeneda keldrist. Mäng läbi.")
+                exit()
+        elif leid == "püstol":
+            relv = "püstol"
+            input(f"Leidsid öökapi sahtlist püstoli!")
+        else:
+            input(random.choice(["Unustasid end mõisa maalinguid imetlema, ei leidnud midagi.",
+                                 "Mõisaaed oli nii lummav, et unustasid midagi kasulikku otsida."]))
+            
+    elif asukoht == "politseijaoskond":
+        leiud = ["kuld", "plaaster", "tühi", "vaenlane"]
+        kaalud = [40, 25, 10, 25]
+        if relv == "rusikad" or relv == "püstol":
+            leiud.append("MP5")
+            kaalud.append(20)
+        leid = random.choices(leiud, weights=kaalud)[0]
+        if leid == "kuld":
+            kogus = random.randint(20, 40)
+            kuldmündid += kogus
+            input(f"Leidsid politseijaoskonnast {kogus} kuldmünti! Sul on nüüd {kuldmündid} kuldmünti.")
+            input("Vangikongis istub kahtlane pika mantliga tüüp. Ta nagu meenutaks sulle kedagi...")
+            if kysi("Kas astud ligi?\n [1] - Jah\n [2] - Ei\n") == "1":    
+                shop()
+        elif leid == "plaaster":
+            bag.append("plaaster")
+            input(f"Haarasid esmaabikapist plaastri! Sul on nüüd {bag.count('plaaster')} plaastrit.")
+            input("Vangikongis istub kahtlane pika mantliga tüüp. Ta nagu meenutaks sulle kedagi...")
+            if kysi("Kas astud ligi?\n [1] - Jah\n [2] - Ei\n") == "1":
+                shop()
+        elif leid == "MP5":
+            relv = "MP5"
+            input(f"Leidsid relvistust MP5!")
+            input("Vangikongis istub kahtlane pika mantliga tüüp. Ta nagu meenutaks sulle kedagi...")
+            if kysi("Kas astud ligi?\n [1] - Jah\n [2] - Ei\n") == "1":
+                shop()
+        elif leid == "vaenlane":
+            random_encounter()
+        else:
+            input(random.choice(["Sulle meenus, kuidas politsei sulle ükskord tänavatel driftmise eest trahvi tegi ning sa ei maksnud trahvi kunagi ära, niiet jooksed eemale.",
+                                 "Märkad läbi akna, et oled tagaotsitavate inimeste nimekirjas, niiet otsustad hetkel varjus püsida.",
+                                 "Kuulsid patrulldroone ning hüppasid põõsasse."]))
+
     elif asukoht == "labor":
-        pass
+        if random.randint(1, 10) == 1:
+            print("Asju otsides aktiveerisid ühe lõhkekeha. Sa oled surnud. Mäng läbi")
+            exit()
+        leidmine = random.randint(1, 100)
+        if leidmine <= 50:
+            kogus = random.randint(3, 10)
+            for el in range(kogus):
+                bag.append("plaaster")
+            print(f"Leidsid {kogus} plaastreid. Sellest piisab päris pikaks ajaks.")
+        elif leidmine <= 70:
+            print(f"Leidsid erkoranži värvi ampulli vedelikku. Kas see on mürk või midagi kasulikku?")
+            print("\n")
+            kas = input("[1] - Joo \n [2] - Ära joo")
+            if kas == "1":
+                print("\n")
+                print(f"Teeb ampulli katki ja jood ära. Tunned end tugevamalt! (+10 elu)")
+                elud += 10
+            elif kas == "2":
+                print("\n")
+                print(f"Otsustad riski mitte võtta. Ehk see oli tark tegu")
+        elif leidmine <= 90:
+            print(f"Leidsid kuulikindla vesti. Selga pannes saad +5 armorit.")
+            armor += 5
     
 def shop():
     global kuldmündid
@@ -385,7 +507,7 @@ def shop():
     time.sleep(1)
     
     while True:
-        valik = kysi(f"Mida soovid osta? (sul on {kuldmündid} kuldmünti)\n 1 - Püstol - 100 kuldmünti\n 2 - MP5 - 250 kuldmünti\n 3 - Armor - 25 kuldmünti\n  4 - Plaastrid - 10 kuldmünti\n 5 - Välju poest\n")
+        valik = kysi(f"Mida soovid osta? (sul on {kuldmündid} kuldmünti)\n [1] - Püstol - 100 kuldmünti\n [2] - MP5 - 250 kuldmünti\n [3] - Armor - 25 kuldmünti\n [4] - Plaastrid - 10 kuldmünti\n [5] - Välju poest\n")
         
         if valik == "1":
             if relv == "püstol":
