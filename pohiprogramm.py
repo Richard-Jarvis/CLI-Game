@@ -8,6 +8,7 @@ relv = "rusikad"
 armor = 0
 bag = []
 lahingus = False
+asukoht = ""
 
 RELVAD = {                    # Relvade damage vahemikud (min, max)
     "rusikad": (5, 10),
@@ -18,18 +19,17 @@ RELVAD = {                    # Relvade damage vahemikud (min, max)
 ###FUNKTSIOONID###
 
 def kysi(tekst=""):
-    while True:
-        vastus = input(tekst).strip().lower()
-        if vastus  == "i":
-            bagcheck(bag)
-        elif vastus == "s":
-            status()
-        elif vastus == "h" and not lahingus:
-            kasuta_plaastrit()
-        elif vastus == "help":
-            print("\nSisesta 'i', et vaadata seljakotti\nSisesta 's', et vaadata oma staatust\nSisesta 'h', et kasutada plaastrit ( NB! lahingu ajal on plaastrid vähem efektiivsed)\n")
-        else:
-            return vastus
+    vastus = input(tekst).strip().lower()
+    if vastus  == "i":
+        bagcheck(bag)
+    elif vastus == "s":
+        status()
+    elif vastus == "h" and not lahingus:
+        kasuta_plaastrit()
+    elif vastus == "abi":
+        print("\nSisesta 'i', et vaadata seljakotti\nSisesta 's', et vaadata oma staatust\nSisesta 'h', et kasutada plaastrit ( NB! lahingu ajal on plaastrid vähem efektiivsed)\n")
+    else:
+        return vastus
 
 def reavahetus(): #lihtsalt selleks, et tekstidel oleksid vahed
     print("\n")
@@ -41,9 +41,9 @@ def reavahetus(): #lihtsalt selleks, et tekstidel oleksid vahed
 uusmang = input("Kas soovid alustada uut mängu või laadida salvestus failist?\n [1] - Alusta uut mängu\n [2] - Lae salvestusfailist\n")
 
 if uusmang == "1":
-    input("On aasta 2047. Tehisintellekti kiire areng on muutnud TI autonoomseks. (Enter jätkamiseks)")
-    input("TI-robotid on võtnud üle maailma ja on hakanud jahtima inimesi. Peaaegu kõik inimkond on kas surnud või vangistatud. (Enter)")
-    input("Sina oled olnud vanglas juba paar kuud ning oled kuulnud kuulujutte superarvutist, mis hoiab roboteid töös. (Enter jätkamiseks)")
+    input("On aasta 2047. Tehisintellekti kiire areng on muutnud TI autonoomseks ning TI on hakanud inimeste käske eirama. (Enter jätkamiseks)")
+    input("TI-robotid on võtnud üle maailma ja on hakanud inimesi vangistama, et haarata kontroll. Peaaegu kõik inimkond on kas surnud või vangistatud. (Enter)")
+    input("Sina oled olnud vanglas juba paar kuud ning oled kuulnud kuulujutte superarvutist, mis hoiab roboteid töös. Ehk selle hävitamine teeks sellele õudusele lõpu? (Enter)")
     input("Ühel päeval sa pääsed vanglast ja tundub, et sinu puudumist ei ole veel märgatud. Sinu missioon on leida superarvuti ja see hävitada, et päästa inimkond. (Enter)")
     time.sleep(1)
     reavahetus()
@@ -54,8 +54,8 @@ else:
         kuldmündid = int(fail.readline().strip())
         relv = fail.readline().strip()
         armor = int(fail.readline().strip())
-        bag_rida = fail.readline().strip()
-        bag = bag_rida.split(",") if bag_rida else []
+        bag = fail.readline().strip()
+        asukoht = fail.readline().strip()
 
         
 ##ASUKOHAD##
@@ -64,10 +64,12 @@ def esimene_asula():
     input("Pärast mitut tundi liikumist jõuad ühte väiksesse asulasse. (Enter jätkamiseks)")
     input("Seda küla on hiljuti rüüstatud, puidupõlemislõhn on ikka veel õhus. Rüüstamisest on alles jäänud vaid paar maja. (Enter)")
     input("Tõenäoliselt on enamus asju ära röövitud, kuid võib-olla leidub siin veel midagi. (Enter)")
+    asukoht = "esimene"
+    
     
     while True:
         reavahetus()
-        sisend = kysi("Mida soovid teha?\n [1] - Astu kirikusse\n [2] - Astu poolenisti mahapõlenud majja\n [3] - Otsi prügikast läbi\n [4] - Liigu edasi järgmisesse\n")
+        sisend = kysi("Mida soovid teha?\n [1] - Astu kirikusse\n [2] - Astu poolenisti mahapõlenud majja\n [3] - Otsi prügikast läbi\n [4] - Liigu edasi järgmisesse asulasse \n ---------- \n [abi] - kuva lisategevused\n [salvesta] - Salvesta mäng praegusel kohal\n")
         if sisend == "1":
             liigu(0.3, 0.15)
             input("Astud kivist kirikusse. Kirik on pime ja niiske, sinu sammud kajavad kiriku seintelt. Näed enda ees altarit, millel ei ole enam midagi alles. (Enter jätkamiseks)")
@@ -76,26 +78,49 @@ def esimene_asula():
         elif sisend == "2":
             liigu(0.3, 0.15)
             input("Astud poolenisti mahapõlenud majja. Ühes pooles on vaid tuhk ja pimedus, kuid teine pool ei ole saanud palju tule poolt kahjustada. (enter)")
+            print("\n")
             loot("maja_asula1")
-            input("Majas töötab üks raadio ja selle sagedus on juhuslikult seadistatud täpselt sellele, mida kasutavad ka vangla valvurid. Kuuled, et sinu puudumist on märgatud ning sinu jägli on hakatud jätlitama. (enter)")
-            input("Varasematesse asulatesse pöördumine oleks enesetapp, tuleb edasi liikuda, kui soovid mingitki võimalust hävitada superarvuti")
+            print("\n")
+            input("Majas töötab üks raadio ja selle sagedus on juhuslikult seadistatud täpselt sellele, mida kasutavad ka vangla valvurid. Kuuled, et sinu puudumist on märgatud ning sinu jälgi on hakatud jälitama. (enter)")
+            input("Varasematesse asulatesse pöördumine oleks enesetapp, tuleb edasi liikuda, kui soovid mingitki võimalust hävitada superarvuti. (enter)")
         elif sisend == "3":
             liigu(0.1)
+            print("\n")
             loot("prügikast")
+            print("\n")
         elif sisend == "4":
             liigu(0.3, 0.7)
             reavahetus()
             break
+        elif sisend == "salvesta":
+            salvestusfail = input("Sisesta faili nimi, kuhu soovid salvestada: ")
+            with open(salvestusfail, "w", encoding="utf-8") as fail:
+                fail.write(str(elud))
+                fail.write("\n")
+                fail.write(str(kuldmündid))
+                fail.write("\n")
+                fail.write(str(relv))
+                fail.write("\n")
+                fail.write(str(armor))
+                fail.write("\n")
+                fail.write(str(bag))
+                fail.write("\n")
+                fail.write(str(asukoht))
+                print("Edukalt salvestatud!")
+                exit()
             
 
 def teine_asula():
+    asukoht = "teine"
     input("Jõudsid väiksesse linnaserva. See piirkond pole rüüstatud ja tundub olevat veel inimestega asustatud. Märkad üht mõisa ja modernse arhitektuuriga maju. Eemal paistab üksik müstiline hoone. (enter)")
     while True:
         reavahetus()
-        sisend = kysi("Kuhu soovid minna? \n [1] - Sisene mõisa \n [2] - Sisene tänapäevasesse majja \n [3] - Uuri salapärast hoonet \n [4] - Liigu edasi")
+        sisend = kysi("Kuhu soovid minna? \n [1] - Sisene mõisa \n [2] - Sisene tänapäevasesse majja \n [3] - Uuri salapärast hoonet \n [4] - Liigu edasi \n ---------- \n[abi] - kuva lisategevused\n[salvesta] - Salvesta mäng praegusel kohal\n")
         if sisend == "1":
             liigu(0.3, 0.15)
-            input("Sisened vanasse mõisahoonesse.")
+            input("Sisened vanasse mõisahoonesse. Mõis on äsja renoveeritud, värkse värvi lõhn on veel õhus. (enter)")
+            input("Tundub, et siin elab keegi. See võib nii tähendada palju kasulikke asju kui ka potensiaalset võitlust. (enter)")
+            print("\n")
             loot("mõis")
         elif sisend == "2":
             input("Maja poole astudes märkad relva enda poole sihituna. Otsustad mitte lähemalt uurida.")
@@ -106,30 +131,77 @@ def teine_asula():
             if kysi("Kas astud poisi juurde?\n [1] - Jah\n [2] - Ei\n") == "1":
                 input("Poiss tahab sinuga üht mängu mängida...")
                 kasiino()
+            else:
+                print("\n")
+                input("Poiss: Kardad või? Tule siia, nüüd! Või muidu ma näitan sulle...")
+                input("Ta ähvardab sind. Kas on ikka tark tegu tema juurde minna?")
+                if kysi("Kas astud poisi juurde?\n [1] - Jah\n [2] - Ei\n") == "1":
+                    input("Poiss tahab sinuga üht mängu mängida...")
+                    kasiino()
+                else:
+                    print("Poiss: Mõtetu...")
             liigu(0.3, 0.15)
         elif sisend == "4":
             liigu(0.3, 0.7)
             break
-    
+        elif sisend == "salvesta":
+            salvestusfail = input("Sisesta faili nimi, kuhu soovid salvestada: ")
+            with open(salvestusfail, "w", encoding="utf-8") as fail:
+                fail.write(str(elud))
+                fail.write("\n")
+                fail.write(str(kuldmündid))
+                fail.write("\n")
+                fail.write(str(relv))
+                fail.write("\n")
+                fail.write(str(armor))
+                fail.write("\n")
+                fail.write(str(bag))
+                fail.write("\n")
+                fail.write(str(asukoht))
+                print("Edukalt salvestatud!")
+                exit()
 
 
 def kolmas_asula():
+    asukoht = "kolmas"
     reavahetus()
     input("See on viimane koht enne, kui jõuad superarvutini. Enne siit lahkumist tee kindlaks, et oled valmis võitluseks!")
     input("Astud väiksesse linna. See koht pole sõja käigus pihta saanud ja on täiesti korras. See vaade näeb välja väga futuristlik. Pilt on nii kirju, et sa ei suuda enamikest asjadest aru saada. Tundub, nagu see linn oleks mitusada aastat tulevikust tulnud.")
     input("Tead, et sinu kannul on armee, seega ei saa siin kaua aega veeta. Märkad lähedal futuristliku laborit ja politseijaoskonda. Sul on aega mõlemas käia, aga pärast seda pead tegema sääred.")
     while True:
         reavahetus()
-        sisend = kysi("Kuhu soovid minna? \n [1] - Labor \n [2] - Politseijaoskond \n [3] - Liigu edasi superarvutini")
+        sisend = kysi("Kuhu soovid minna? \n [1] - Labor \n [2] - Politseijaoskond \n [3] - Liigu edasi superarvutini \n ---------- \n[abi] - kuva lisategevused\n[salvesta] - Salvesta mäng praegusel kohal\n")
         if sisend == "1":
             input("Sisened laborisse. Siin on samuti kõik väga futuristlik. (enter)")
             input("Paljud asjad on täiesti tundmatud sulle. Sellegipoolest proovid endale leida siit midagi kasulikku. (enter)")
+            print("\n")
             loot("labor")
         elif sisend == "2":
+            print("\n")
+            input("Sisenesid politseijaoskonda. Siin on kindla peale relvi, kuid võib ka olla ohtlikke lõhkekehi. (enter)")
+            input("Praegu tundub, et oled siin üksi, seega ei pea kartma kellegagi võitlust. (enter)")
+            print("\n")
             liigu(0.3)
             loot("politseijaoskond")
         elif sisend == "3":
             break
+        elif sisend == "salvesta":
+            salvestusfail = input("Sisesta faili nimi, kuhu soovid salvestada: ")
+            with open(salvestusfail, "w", encoding="utf-8") as fail:
+                fail.write(str(elud))
+                fail.write("\n")
+                fail.write(str(kuldmündid))
+                fail.write("\n")
+                fail.write(str(relv))
+                fail.write("\n")
+                fail.write(str(armor))
+                fail.write("\n")
+                fail.write(str(bag))
+                fail.write("\n")
+                fail.write(str(asukoht))
+                print("Edukalt salvestatud!")
+                exit()
+            
         
 
 ### COMBAT ###
@@ -255,7 +327,7 @@ def pickup(asi):
         return 0
 
 def bagcheck(bag):
-    if len(bag) == 0:
+    if bag == []:
         print("Sinu seljakotis ei ole midagi!")
     else:
         print("Sinu seljakotis on: ", end="")
@@ -549,11 +621,19 @@ def shop():
             print("Palun vali sobiv valik.")
 
 
+
+
 ###MÄNGU LOOP
     
 while True:
-    if uusmang == "1":
+    if uusmang == "1" or asukoht == "esimene":
         esimene_asula()
         teine_asula()
         kolmas_asula()
         #bossfight lisada
+    elif uusmang == "2":
+        if asukoht == "teine":
+            teine_asula()
+            kolmas_asula()
+        elif asukoht == "kolmas":
+            kolmas_asula()
