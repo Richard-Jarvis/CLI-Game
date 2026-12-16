@@ -237,6 +237,7 @@ def random_encounter():
             continue
     lahingus = False
 
+def bossfight():
 
 
 ##LISAFUNKTSIOONID##    
