@@ -19,17 +19,18 @@ RELVAD = {                    # Relvade damage vahemikud (min, max)
 ###FUNKTSIOONID###
 
 def kysi(tekst=""):
-    vastus = input(tekst).strip().lower()
-    if vastus  == "i":
-        bagcheck(bag)
-    elif vastus == "s":
-        status()
-    elif vastus == "h" and not lahingus:
-        kasuta_plaastrit()
-    elif vastus == "abi":
-        print("\nSisesta 'i', et vaadata seljakotti\nSisesta 's', et vaadata oma staatust\nSisesta 'h', et kasutada plaastrit ( NB! lahingu ajal on plaastrid vähem efektiivsed)\n")
-    else:
-        return vastus
+    while True:
+        vastus = input(tekst).strip().lower()
+        if vastus  == "i":
+            bagcheck(bag)
+        elif vastus == "s":
+            status()
+        elif vastus == "h" and not lahingus:
+            kasuta_plaastrit()
+        elif vastus == "abi":
+            print("\nSisesta 'i', et vaadata seljakotti\nSisesta 's', et vaadata oma staatust\nSisesta 'h', et kasutada plaastrit ( NB! lahingu ajal on plaastrid vähem efektiivsed)\n")
+        else:
+            return vastus
 
 def reavahetus(): #lihtsalt selleks, et tekstidel oleksid vahed
     print("\n")
@@ -59,7 +60,8 @@ else:
         kuldmündid = int(fail.readline().strip())
         relv = fail.readline().strip()
         armor = int(fail.readline().strip())
-        bag = fail.readline().strip()
+        bag_rida = fail.readline().strip()
+        bag = bag_rida.split(",") if bag_rida else []
         asukoht = fail.readline().strip()
 
         
@@ -76,12 +78,12 @@ def esimene_asula():
         reavahetus()
         sisend = kysi("Mida soovid teha?\n [1] - Astu kirikusse\n [2] - Astu poolenisti mahapõlenud majja\n [3] - Otsi prügikast läbi\n [4] - Liigu edasi järgmisesse asulasse \n ---------- \n [abi] - kuva lisategevused\n [salvesta] - Salvesta mäng praegusel kohal\n")
         if sisend == "1":
-            liigu(0.3, 0.15)
+            liigu(0.15, 0.15)
             input("Astud kivist kirikusse. Kirik on pime ja niiske, sinu sammud kajavad kiriku seintelt. Näed enda ees altarit, millel ei ole enam midagi alles. (Enter jätkamiseks)")
             input("Ringi vaadates ei näe sa midagi, mis võiks olla sulle kasulik. Astud kirikust välja.")
             continue
         elif sisend == "2":
-            liigu(0.3, 0.15)
+            liigu(0.15, 0.15)
             input("Astud poolenisti mahapõlenud majja. Ühes pooles on vaid tuhk ja pimedus, kuid teine pool ei ole saanud palju tule poolt kahjustada. (enter)")
             print("\n")
             loot("maja_asula1")
@@ -94,7 +96,7 @@ def esimene_asula():
             loot("prügikast")
             print("\n")
         elif sisend == "4":
-            liigu(0.3, 0.7)
+            liigu(0.4, 0.6)
             reavahetus()
             break
         elif sisend == "salvesta":
@@ -108,7 +110,7 @@ def esimene_asula():
                 fail.write("\n")
                 fail.write(str(armor))
                 fail.write("\n")
-                fail.write(str(bag))
+                fail.write(",".join(bag))
                 fail.write("\n")
                 fail.write(str(asukoht))
                 print("Edukalt salvestatud!")
@@ -122,14 +124,14 @@ def teine_asula():
         reavahetus()
         sisend = kysi("Kuhu soovid minna? \n [1] - Sisene mõisa \n [2] - Sisene tänapäevasesse majja \n [3] - Uuri salapärast hoonet \n [4] - Liigu edasi \n ---------- \n[abi] - kuva lisategevused\n[salvesta] - Salvesta mäng praegusel kohal\n")
         if sisend == "1":
-            liigu(0.3, 0.15)
+            liigu(0.15, 0.15)
             input("Sisened vanasse mõisahoonesse. Mõis on äsja renoveeritud, värkse värvi lõhn on veel õhus. (enter)")
             input("Tundub, et siin elab keegi. See võib nii tähendada palju kasulikke asju kui ka potensiaalset võitlust. (enter)")
             print("\n")
             loot("mõis")
         elif sisend == "2":
             input("Maja poole astudes märkad relva enda poole sihituna. Otsustad mitte lähemalt uurida.")
-            liigu(0.3, 0.15)
+            liigu(0.15, 0.15)
         elif sisend == "3":
             input("Sisened salapärase hoonesse.")
             input("Hoone on üsna rusudes ja kõhe. Silmanurgast märkad poissi, kes loobib münti.")
@@ -145,7 +147,7 @@ def teine_asula():
                     kasiino()
                 else:
                     print("Poiss: Mõtetu...")
-            liigu(0.3, 0.15)
+            liigu(0.15, 0.15)
         elif sisend == "4":
             liigu(0.3, 0.7)
             break
@@ -160,7 +162,7 @@ def teine_asula():
                 fail.write("\n")
                 fail.write(str(armor))
                 fail.write("\n")
-                fail.write(str(bag))
+                fail.write(",".join(bag))
                 fail.write("\n")
                 fail.write(str(asukoht))
                 print("Edukalt salvestatud!")
@@ -181,12 +183,13 @@ def kolmas_asula():
             input("Paljud asjad on täiesti tundmatud sulle. Sellegipoolest proovid endale leida siit midagi kasulikku. (enter)")
             print("\n")
             loot("labor")
+            liigu(0.3, 0.15)
         elif sisend == "2":
             print("\n")
             input("Sisenesid politseijaoskonda. Siin on kindla peale relvi, kuid võib ka olla ohtlikke lõhkekehi. (enter)")
             input("Praegu tundub, et oled siin üksi, seega ei pea kartma kellegagi võitlust. (enter)")
             print("\n")
-            liigu(0.3)
+            liigu(0.3, 0.15)
             loot("politseijaoskond")
         elif sisend == "3":
             break
@@ -201,7 +204,7 @@ def kolmas_asula():
                 fail.write("\n")
                 fail.write(str(armor))
                 fail.write("\n")
-                fail.write(str(bag))
+                fail.write(",".join(bag))
                 fail.write("\n")
                 fail.write(str(asukoht))
                 print("Edukalt salvestatud!")
@@ -229,15 +232,15 @@ class Vaenlane:
 
 class Robot(Vaenlane):
     def __init__(self):
-        super().__init__("Robot", random.randrange(20, 55, 5), (5, 15))
+        super().__init__("Robot", random.randrange(20, 50, 5), (5, 15))
 
 class Küborg(Vaenlane):
     def __init__(self):
-        super().__init__("Küborg", random.randrange(30, 75, 5), (10, 20))
+        super().__init__("Küborg", random.randrange(30, 70, 5), (10, 20))
 
 class Rüüstaja(Vaenlane):
     def __init__(self):
-        super().__init__("Rüüstaja", random.randrange(20, 45, 5), (5, 10))
+        super().__init__("Rüüstaja", random.randrange(20, 40, 5), (5, 10))
 
 class Superarvuti(Vaenlane):
     def __init__(self):
@@ -386,15 +389,6 @@ def bossfight():
 def status():
     print(f"\nSinu HP: {elud}\nSinu kuldmündid: {kuldmündid}\nSinu relv: {relv}\nSinu armor: {armor}\n")
     time.sleep(2)
-
-def pickup(asi):
-    global bag
-    
-    kas_võtsid = kysi(f"Leidsid {asi}.\n 1 - Võta {asi} kaasa\n 2 - Ära võta kaasa")
-    if kas_võtsid == "1":
-        bag.append(asi)
-    else:
-        return 0
 
 def bagcheck(bag):
     if bag == []:
@@ -700,10 +694,11 @@ while True:
         esimene_asula()
         teine_asula()
         kolmas_asula()
-        #bossfight lisada
     elif uusmang == "2":
         if asukoht == "teine":
             teine_asula()
             kolmas_asula()
         elif asukoht == "kolmas":
             kolmas_asula()
+    bossfight()
+    break
