@@ -37,6 +37,11 @@ def reavahetus(): #lihtsalt selleks, et tekstidel oleksid vahed
     print("\n")
 
 ###STARTUP###
+    
+print("Veri & Raud")
+print("Autorid Daniel Kukk ja Richard Järvis")
+print("\n")
+time.sleep(1)
 
 uusmang = input("Kas soovid alustada uut mängu või laadida salvestus failist?\n [1] - Alusta uut mängu\n [2] - Lae salvestusfailist\n")
 
