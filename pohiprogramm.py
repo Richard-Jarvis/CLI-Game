@@ -62,7 +62,7 @@ def esimene_asula():
     input("Tõenäoliselt on enamus asju ära röövitud, kuid võib-olla leidub siin veel midagi. (Enter jätkamiseks)")
     
     while True:
-        sisend = kysi("\nMida soovid teha?\n 1 - Astu kirikusse\n 2 - Astu poolenisti mahapõlenud majja\n 3 - Otsi prügikast läbi\n 4 - Liigu edasi järgmisesse\n")
+        sisend = kysi("\nMida soovid teha?\n [1] - Astu kirikusse\n [2] - Astu poolenisti mahapõlenud majja\n [3] - Otsi prügikast läbi\n [4] - Liigu edasi järgmisesse\n")
         if sisend == "1":
             liigu()
             input("Astud kivist kirikusse. Kirik on pime ja niiske, sinu sammud kajavad kiriku seintelt. Näed enda ees altarit, millel ei ole enam midagi alles. (Enter jätkamiseks)")
@@ -85,22 +85,20 @@ def esimene_asula():
 def teine_asula():
     reavahetus()
     input("Jõudsid väiksesse linnaserva. See piirkond pole rüüstatud ja tundub olevat veel inimestega asustatud. Märkad mõisa, kasiinot ja modernse arhitektuuriga maja.")
-    sisend = input("Kuhu soovid minna? \n [1] - Sisene mõisa \n [2] - Sisene tänapäevasesse majja \n [3] - Sisene kasiinosse \n [4] - Liigu edasi")
-    if sisend == "1":
+    while True:
         reavahetus()
-        input("Sisened vanasse mõisahoonesse.")
-        liigu(0.3)
-    elif sisend == "2":
-        reavahetus()
-        input("Maja poole astudes märkad relva enda poole sihituna. Otsustad mitte lähemalt uurida.")
-    elif sisend == "3":
-        liigu(0.3)
-        reavahetus()
-        kasiino()
-    elif sisend == "4":
-        liigu(0.3)
-        reavahetus()
-        break
+        sisend = input("Kuhu soovid minna? \n [1] - Sisene mõisa \n [2] - Sisene tänapäevasesse majja \n [3] - Sisene kasiinosse \n [4] - Liigu edasi")
+        if sisend == "1":
+            input("Sisened vanasse mõisahoonesse.")
+            liigu(0.3)
+        elif sisend == "2":
+            input("Maja poole astudes märkad relva enda poole sihituna. Otsustad mitte lähemalt uurida.")
+        elif sisend == "3":
+            liigu(0.3)
+            kasiino()
+        elif sisend == "4":
+            liigu(0.3)
+            break
     
 
 
@@ -109,15 +107,16 @@ def kolmas_asula():
     input("See on viimane koht enne, kui jõuad superarvutini. Enne siit lahkumist tee kindlaks, et oled valmis võitluseks.")
     input("Astud väiksesse linna. See koht pole sõja käigus pihta saanud ja on täiesti korras. See vaade näeb välja väga futuristlik. Pilt on nii kirju, et sa ei suuda enamikest asjadest aru saada. Tundub, nagu see linn oleks mitusada aastat tulevikust tulnud.")
     input("Tead, et sinu kannul on armee, seega ei saa siin kaua aega veeta. Märkad lähedal futuristliku laborit ja politseijaoskonda. Sul on aega mõlemas käia, aga pärast seda pead tegema sääred.")
-    sisend = input("Kuhu soovid minna? \n [1] - Labor \n [2] - Politseijaoskond \n [3] - Liigu edasi superarvutini")
-    if sisend == "1":
-        blah
-    elif sisend == "2":
-        blah
-    elif sisend == "3":
-        liigu(0.3)
+    while True:
         reavahetus()
-        break
+        sisend = input("Kuhu soovid minna? \n [1] - Labor \n [2] - Politseijaoskond \n [3] - Liigu edasi superarvutini")
+        if sisend == "1":
+            blah
+        elif sisend == "2":
+            blah
+        elif sisend == "3":
+            liigu(0.3)
+            break
         
 
 ### COMBAT ###
