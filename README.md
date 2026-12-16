@@ -1,4 +1,4 @@
-# CLI-Game
+# Raud & Räni
 
 ---
 
