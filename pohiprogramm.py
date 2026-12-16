@@ -122,7 +122,6 @@ def kolmas_asula():
         reavahetus()
         sisend = kysi("Kuhu soovid minna? \n [1] - Labor \n [2] - Politseijaoskond \n [3] - Liigu edasi superarvutini")
         if sisend == "1":
-            liigu(0.3)
             input("Sisened laborisse. Siin on samuti kõik väga futuristlik. (enter)")
             input("Paljud asjad on täiesti tundmatud sulle. Sellegipoolest proovid endale leida siit midagi kasulikku. (enter)")
             loot("labor")
@@ -494,6 +493,8 @@ def loot(asukoht):
         elif leidmine <= 90:
             print(f"Leidsid kuulikindla vesti. Selga pannes saad +5 armorit.")
             armor += 5
+        
+
     
 def shop():
     global kuldmündid
@@ -507,7 +508,7 @@ def shop():
     time.sleep(1)
     
     while True:
-        valik = kysi(f"Mida soovid osta? (sul on {kuldmündid} kuldmünti)\n [1] - Püstol - 100 kuldmünti\n [2] - MP5 - 250 kuldmünti\n [3] - Armor - 25 kuldmünti\n [4] - Plaastrid - 10 kuldmünti\n [5] - Välju poest\n")
+        valik = kysi(f"Mida soovid osta? (sul on {kuldmündid} kuldmünti)\n [1] - Püstol - 100 kuldmünti\n [2] - MP5 - 250 kuldmünti\n [3] - Armor - 25 kuldmünti\n  [4] - Plaastrid - 10 kuldmünti\n [5] - Välju poest\n")
         
         if valik == "1":
             if relv == "püstol":
