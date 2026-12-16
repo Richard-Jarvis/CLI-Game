@@ -215,6 +215,7 @@ class Vaenlane:
     def __init__(self, nimi, hp, dmg):
         self.nimi = nimi
         self.hp = hp
+        self.max_hp = hp
         self.dmg = dmg
 
     def elus(self):
@@ -247,75 +248,138 @@ def arvuta_dmg(dmg):   # Funktsioon mis arvutab, kui palju haiget mängija saab,
     return round(dmg * (1 - min(armor, 80) / 100))     # Max armor on 80 (80% damage reduction)
 
 def random_encounter():
-    global elud
-    global lahingus
-    lahingus = True
-
     vaenlane = random.choice([Robot, Küborg, Rüüstaja])()
     print(random.choice([f"\nNurga tagant ilmub {vaenlane.nimi}, kellel on {vaenlane.hp} HP", 
                          f"\nEikusagilt ilmub {vaenlane.nimi}, kellel on {vaenlane.hp} HP", 
                          f"\nJärsku hüppab {vaenlane.nimi} sinu ette, tal on {vaenlane.hp} HP"]))
-    time.sleep(2)
+    lahing(vaenlane)
+
+    
+def lahing(vaenlane):
+    global elud
+    global lahingus
+    eelmine_lahing = lahingus
+    lahingus = True
 
     while vaenlane.elus():
+            print(f"\nSinu HP: {elud}")
+            print(f"{vaenlane.nimi} HP: {vaenlane.hp}\n")
+            time.sleep(2)
+            tegevus = kysi("Mida soovid teha?\n 1 - Ründa\n 2 - Põgene\n 3 - Kasuta plaastrit\n ")
+    
+            if tegevus == "1":
+                vahemik = RELVAD.get(relv, (5, 10))
+                dmg = random.randint(vahemik[0], vahemik[1])
+    
+                vaenlane.saa_dmg(dmg)
+                print(f"Sa ründasid {vaenlane.nimi} ja tegid {dmg} damage.")
+                time.sleep(3)
+    
+                if vaenlane.elus():
+                    vaenlase_dmg = vaenlane.tee_dmg()
+                    saadud_dmg = arvuta_dmg(vaenlase_dmg)
+                    elud -= saadud_dmg
+                    print(f"{vaenlane.nimi} ründas sind ja tegi {saadud_dmg} damage. Sul on nüüd {elud} HP.")
+                    time.sleep(3)
+                    if elud <= 0:
+                        print("Sa surid lahingus. Mäng läbi.")
+                        exit()
+                else:
+                    print(f"Seekord vedas, {vaenlane.nimi} on alistatud!")
+                    time.sleep(3)
+            elif tegevus == "2":
+                print("Proovid põgeneda...")
+                time.sleep(2)
+                if random.random() < 0.5:
+                    print("Sa põgenesid edukalt!")
+                    time.sleep(3)
+                    break
+                else:
+                    vaenlase_dmg = min(vaenlane.dmg)
+                    saadud_dmg = arvuta_dmg(vaenlase_dmg)
+                    elud -= saadud_dmg
+                    print(f"{vaenlane.nimi} haaras sind põgenemise ajal säärest ja tegi {saadud_dmg} damage. Sul on nüüd {elud} HP.")
+                    time.sleep(2)
+                    
+                    if elud <= 0:
+                        print("Sa surid lahingus. Mäng läbi.")
+                        exit()
+            elif tegevus in ("3", "h"):
+                if kasuta_plaastrit():
+                    vaenlase_dmg = vaenlane.tee_dmg()
+                    saadud_dmg = arvuta_dmg(vaenlase_dmg)
+                    elud -= saadud_dmg
+                    print(f"{vaenlane.nimi} ründas sind ja tegi {saadud_dmg} damage. Sul on nüüd {elud} HP.")
+                    time.sleep(3)
+                    if elud <= 0:
+                        print("Sa surid lahingus. Mäng läbi.")
+                        exit()
+            else:
+                continue
+    lahingus = eelmine_lahing
+    return not vaenlane.elus()
+
+def bossfight():
+    global elud
+    global lahingus
+    lahingus = True
+
+    boss = Superarvuti()
+    reavahetus()
+    input("Astud serveriruumi. Seinte vahel vilgub tuhandeid tulesid ning nende keskel superarvuti. (enter)")
+
+    while boss.elus():
         print(f"\nSinu HP: {elud}")
-        print(f"{vaenlane.nimi} HP: {vaenlane.hp}\n")
-        time.sleep(2)
-        tegevus = kysi("Mida soovid teha?\n 1 - Ründa\n 2 - Põgene\n 3 - Kasuta plaastrit\n ")
+        print(f"Superarvuti HP: {boss.hp}/{boss.max_hp}\n")
+        time.sleep(1)
+        tegevus = kysi("Mida soovid teha?\n 1 - Ründa\n 2 - Kasuta plaastrit\n")
 
         if tegevus == "1":
             vahemik = RELVAD.get(relv, (5, 10))
             dmg = random.randint(vahemik[0], vahemik[1])
-
-            vaenlane.saa_dmg(dmg)
-            print(f"Sa ründasid {vaenlane.nimi} ja tegid {dmg} damage.")
-            time.sleep(3)
-
-            if vaenlane.elus():
-                vaenlase_dmg = vaenlane.tee_dmg()
-                saadud_dmg = arvuta_dmg(vaenlase_dmg)
-                elud -= saadud_dmg
-                print(f"{vaenlane.nimi} ründas sind ja tegi {saadud_dmg} damage. Sul on nüüd {elud} HP.")
-                time.sleep(3)
-                if elud <= 0:
-                    print("Sa surid lahingus. Mäng läbi.")
-                    exit()
-            else:
-                print(f"Seekord vedas, {vaenlane.nimi} on alistatud!")
-                time.sleep(3)
-        elif tegevus == "2":
-            print("Proovid põgeneda...")
+            boss.saa_dmg(dmg)
+            print(f"Tulistasid superarvutit ja tegid {dmg} damage.")
             time.sleep(2)
-            if random.random() < 0.5:
-                print("Sa põgenesid edukalt!")
-                time.sleep(3)
-                break
-            else:
-                vaenlase_dmg = min(vaenlane.dmg)
-                saadud_dmg = arvuta_dmg(vaenlase_dmg)
-                elud -= saadud_dmg
-                print(f"{vaenlane.nimi} haaras sind põgenemise ajal säärest ja tegi {saadud_dmg} damage. Sul on nüüd {elud} HP.")
-                time.sleep(2)
-                
-                if elud <= 0:
-                    print("Sa surid lahingus. Mäng läbi.")
-                    exit()
-        elif tegevus in ("3", "h"):
-            if kasuta_plaastrit():
-                vaenlase_dmg = vaenlane.tee_dmg()
-                saadud_dmg = arvuta_dmg(vaenlase_dmg)
-                elud -= saadud_dmg
-                print(f"{vaenlane.nimi} ründas sind ja tegi {saadud_dmg} damage. Sul on nüüd {elud} HP.")
-                time.sleep(3)
-                if elud <= 0:
-                    print("Sa surid lahingus. Mäng läbi.")
-                    exit()
+        elif tegevus in ("2", "h"):
+            if not kasuta_plaastrit():
+                continue
         else:
             continue
+
+        if not boss.elus():
+            break
+
+        faas2 = boss.hp <= boss.max_hp / 2
+        kutsumise_võimalus = 0.4 if faas2 else 0.25
+
+        if random.random() < kutsumise_võimalus:
+            print(random.choice([
+                "\nSuperarvuti kutsub kohale oma armee!",
+                "\nServeriruumi uksed avanevad ja sisse marsivad masinad.",
+                "\nSuperarvuti signaali peale ilmub kohale kaitserobot"]))
+            time.sleep(2)
+            kutsutud = random.choice([Robot, Küborg])()
+            print(f"Kohale jõuab {kutsutud.nimi}, kellel on {kutsutud.hp} HP")
+            time.sleep(2)
+            if lahing(kutsutud):
+                print("Kaitsejõudu hävitades põhjustasid süsteemis lühise. Superarvuti saab 20 damage!")
+                boss.saa_dmg(20)
+                time.sleep(2)
+        else:
+            boss_dmg = boss.tee_dmg() + (5 if faas2 else 0)
+            saadud_dmg = arvuta_dmg(boss_dmg)
+            elud -= saadud_dmg
+            print(f"Superarvuti saatis sinu poole elektrilöögi ja tegi {saadud_dmg} damage. Sul on nüüd {elud} HP.")
+            time.sleep(2)
+            if elud <= 0:
+                print("Superarvuti sai sinust jagu. Mäng läbi.")
+                exit()
+
     lahingus = False
-
-def bossfight():
-
+    reavahetus()
+    input("Serveriruumis hakkavad ekraanid vilkuma ning lähevad mustaks. (enter)")
+    input("Kõik robotid ülemaailma lülituvad välja. Vangla uksed lähevad lühisesse ja avanevad. Kõik inimesed saavad vabaks. (enter)")
+    print("Sa päästsid inimkonna! Palju õnne!")
 
 ##LISAFUNKTSIOONID##    
 
